@@ -1,0 +1,18 @@
+
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16 # PostgreSQL 16 버전 사용 (최신 안정 버전)
+    container_name: my-job-app-db # 도커에서 보일 컨테이너 이름
+    restart: always
+    environment:
+      POSTGRES_USER: junha # 1. 접속할 유저 아이디
+      POSTGRES_PASSWORD: 12345678 # 2. 접속할 비밀번호
+      POSTGRES_DB: myjobapp # 3. 생성할 데이터베이스 이름
+    ports:
+      - '5432:5432' # 내 컴퓨터의 5432 포트와 도커의 5432 포트를 연결
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # DB 데이터를 내 컴퓨터에 저장 (중요!)
+
+volumes:
+  postgres_data:
